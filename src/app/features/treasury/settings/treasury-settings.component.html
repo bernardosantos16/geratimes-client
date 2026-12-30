@@ -1,0 +1,97 @@
+<div class="settings-page">
+  <h2 class="page-title">Ajustes</h2>
+
+  <!-- General Settings -->
+  <section class="settings-card">
+    <h3 class="card-title">Configurações gerais</h3>
+    <div class="settings-form">
+      <div class="field">
+        <label class="field-label">Saldo inicial (R$)</label>
+        <input class="field-input" type="text" inputmode="decimal" placeholder="0,00"
+          [value]="openingBalanceStr()" (input)="openingBalanceStr.set($any($event.target).value)" />
+        <span class="field-hint">Saldo em caixa antes do primeiro lançamento registrado.</span>
+      </div>
+      <div class="field">
+        <label class="field-label">Dia de vencimento (1–28)</label>
+        <input class="field-input" type="number" min="1" max="28"
+          [value]="dueDay()" (input)="dueDay.set(+$any($event.target).value)" />
+        <span class="field-hint">Mensalistas vencidos após este dia ficam "em atraso".</span>
+      </div>
+      <button class="btn-save" (click)="saveSettings()">Salvar configurações</button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="settings-card">
+    <h3 class="card-title">Categorias</h3>
+    <div class="add-form">
+      <input class="field-input" type="text" placeholder="Nome da categoria"
+        [value]="newCatName()" (input)="newCatName.set($any($event.target).value)"
+        (keydown.enter)="addCategory()" />
+      <select class="field-input type-select" [value]="newCatType()" (change)="newCatType.set($any($event.target).value)">
+        <option value="in">Entrada</option>
+        <option value="out">Saída</option>
+      </select>
+      <button class="btn-add" (click)="addCategory()">+ Adicionar</button>
+    </div>
+
+    <div class="list">
+      @for (cat of store.data().categories; track cat.id) {
+        <div class="list-item">
+          <div class="item-info">
+            <span class="item-name">{{ cat.name }}</span>
+            <span class="type-badge" [class.badge-in]="cat.type === 'in'" [class.badge-out]="cat.type === 'out'">
+              {{ cat.type === 'in' ? 'Entrada' : 'Saída' }}
+            </span>
+          </div>
+          <button class="btn-delete" (click)="deleteCategory(cat)">&#128465;</button>
+        </div>
+      }
+      @if (store.data().categories.length === 0) {
+        <p class="empty-msg">Nenhuma categoria cadastrada.</p>
+      }
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section class="settings-card">
+    <h3 class="card-title">Turmas</h3>
+    <div class="add-form">
+      <input class="field-input" type="text" placeholder="Nome da turma"
+        [value]="newClassName()" (input)="newClassName.set($any($event.target).value)"
+        (keydown.enter)="addClass()" />
+      <input class="field-input" type="text" inputmode="decimal" placeholder="Mensalidade (R$)"
+        [value]="newClassFeeStr()" (input)="newClassFeeStr.set($any($event.target).value)"
+        (keydown.enter)="addClass()" />
+      <button class="btn-add" (click)="addClass()">+ Adicionar</button>
+    </div>
+
+    <div class="list">
+      @for (cls of store.data().classes; track cls.id) {
+        <div class="list-item">
+          <div class="item-info">
+            <span class="item-name">{{ cls.name }}</span>
+            <span class="item-fee">{{ formatCurrency(cls.fee) }}/mês</span>
+          </div>
+          <button class="btn-delete" (click)="deleteClass(cls)">&#128465;</button>
+        </div>
+      }
+      @if (store.data().classes.length === 0) {
+        <p class="empty-msg">Nenhuma turma cadastrada.</p>
+      }
+    </div>
+  </section>
+
+  <!-- Backup -->
+  <section class="settings-card">
+    <h3 class="card-title">Backup</h3>
+    <div class="backup-actions">
+      <button class="btn-backup export-btn" (click)="exportBackup()">&#8659; Exportar backup JSON</button>
+      <label class="btn-backup import-btn">
+        &#8657; Importar backup JSON
+        <input type="file" accept=".json" (change)="importBackup($event)" style="display:none" />
+      </label>
+    </div>
+    <p class="backup-hint">O backup contém todos os dados locais (lançamentos, mensalistas, configurações).</p>
+  </section>
+</div>

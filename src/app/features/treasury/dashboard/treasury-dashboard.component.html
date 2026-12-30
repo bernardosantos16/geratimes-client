@@ -1,0 +1,114 @@
+<div class="dashboard">
+  <!-- Month Navigator -->
+  <div class="month-nav">
+    <button class="month-btn" (click)="store.prevMonth()">&#8249;</button>
+    <span class="month-label">{{ formatMonth(store.currentMonth()) }}</span>
+    <button class="month-btn" (click)="store.nextMonth()">&#8250;</button>
+    <button class="month-today" (click)="store.goToToday()">Hoje</button>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-in">
+      <span class="kpi-label">Entradas</span>
+      <span class="kpi-value">{{ formatCurrency(store.monthSummary().inflow) }}</span>
+    </div>
+    <div class="kpi-card kpi-out">
+      <span class="kpi-label">Saídas</span>
+      <span class="kpi-value">{{ formatCurrency(store.monthSummary().outflow) }}</span>
+    </div>
+    <div class="kpi-card kpi-balance">
+      <span class="kpi-label">Saldo do mês</span>
+      <span class="kpi-value" [class.negative]="store.monthSummary().balance < 0">
+        {{ formatCurrency(store.monthSummary().balance) }}
+      </span>
+    </div>
+    <div class="kpi-card kpi-total">
+      <span class="kpi-label">Caixa atual</span>
+      <span class="kpi-value" [class.negative]="store.runningBalance() < 0">
+        {{ formatCurrency(store.runningBalance()) }}
+      </span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Recent Entries -->
+    <section class="card section-entries">
+      <div class="section-header">
+        <h2 class="section-title">Lançamentos do mês</h2>
+        <a class="link-action" routerLink="../entries">Ver todos</a>
+      </div>
+      @if (store.currentMonthEntries().length === 0) {
+        <p class="empty-msg">Nenhum lançamento neste mês.</p>
+      } @else {
+        <ul class="entries-list">
+          @for (entry of store.currentMonthEntries().slice(-10).reverse(); track entry.id) {
+            <li class="entry-item">
+              <span class="entry-date">{{ entry.date.slice(8) }}/{{ entry.date.slice(5,7) }}</span>
+              <span class="entry-desc">{{ entry.description }}</span>
+              <span class="entry-amount" [class.amount-out]="entry.type === 'out'">
+                {{ entry.type === 'out' ? '-' : '+' }}{{ formatCurrency(entry.amount) }}
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- Members Block -->
+    <section class="card section-members">
+      <div class="section-header">
+        <h2 class="section-title">Mensalistas</h2>
+        <a class="link-action" routerLink="../members">Gerenciar</a>
+      </div>
+      <div class="members-progress">
+        <div class="progress-info">
+          <span>{{ paidCount }} / {{ totalActiveMembers }} pagos</span>
+          <span class="progress-pct">{{ paidPercent }}%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="paidPercent"></div>
+        </div>
+      </div>
+
+      @if (store.memberPaymentStatus().length === 0) {
+        <p class="empty-msg">Nenhum mensalista cadastrado.</p>
+      } @else {
+        <ul class="members-list">
+          @for (ms of store.memberPaymentStatus().slice(0, 8); track ms.member.id) {
+            <li class="member-item">
+              <span class="member-name">{{ ms.member.name }}</span>
+              <span class="chip chip--{{ ms.status }}">{{ statusLabel(ms.status) }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- Category Breakdown -->
+    @if (store.categoryBreakdown().length > 0) {
+      <section class="card section-categories">
+        <h2 class="section-title">Por categoria</h2>
+        <ul class="category-list">
+          @for (cat of store.categoryBreakdown(); track cat.name) {
+            <li class="category-item">
+              <div class="cat-info">
+                <span class="cat-name">{{ cat.name }}</span>
+                <span class="cat-amount" [class.amount-out]="cat.type === 'out'">
+                  {{ formatCurrency(cat.total) }}
+                </span>
+              </div>
+              <div class="cat-bar-bg">
+                <div
+                  class="cat-bar-fill"
+                  [class.bar-out]="cat.type === 'out'"
+                  [style.width.%]="maxCategoryAmount > 0 ? (cat.total / maxCategoryAmount) * 100 : 0">
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</div>

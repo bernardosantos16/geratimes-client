@@ -1,0 +1,66 @@
+<div class="members-page">
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <input
+      class="search-input"
+      type="search"
+      placeholder="Buscar mensalista..."
+      [value]="searchQuery()"
+      (input)="searchQuery.set($any($event.target).value)" />
+
+    <select class="filter-select" [value]="filterClassId()" (change)="filterClassId.set($any($event.target).value)">
+      <option value="all">Todas as turmas</option>
+      @for (cls of store.data().classes; track cls.id) {
+        <option [value]="cls.id">{{ cls.name }}</option>
+      }
+    </select>
+
+    <button class="btn-new" (click)="openNew()">+ Novo mensalista</button>
+  </div>
+
+  @if (filteredMembers().length === 0) {
+    <div class="empty-state">
+      <p>Nenhum mensalista encontrado.</p>
+      <button class="btn-new" (click)="openNew()">+ Adicionar primeiro mensalista</button>
+    </div>
+  } @else {
+    <!-- Members Grid -->
+    <div class="members-grid">
+      @for (member of filteredMembers(); track member.id) {
+        <div class="member-card">
+          <div class="member-card-header">
+            <div class="member-avatar">{{ member.name[0].toUpperCase() }}</div>
+            <div class="member-info">
+              <span class="member-name">{{ member.name }}</span>
+              <span class="member-meta">{{ getClassName(member.classId) }} · {{ formatCurrency(getMemberFee(member)) }}/mês</span>
+            </div>
+            <div class="member-actions">
+              <button class="action-btn" (click)="openEdit(member)" title="Editar">&#9998;</button>
+              <button class="action-btn action-delete" (click)="deleteMember(member)" title="Excluir">&#128465;</button>
+            </div>
+          </div>
+
+          <!-- Annual calendar -->
+          <div class="payment-calendar">
+            @for (ym of getYearMonths(); track ym) {
+              <button
+                class="month-chip chip--{{ getPaymentStatus(member.id, ym) }}"
+                (click)="togglePayment(member.id, ym)"
+                [title]="monthLabel(ym) + ' — ' + getPaymentStatus(member.id, ym)"
+                [disabled]="getPaymentStatus(member.id, ym) === 'inactive'">
+                {{ monthLabel(ym) }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@if (showModal()) {
+  <app-member-form-modal
+    [memberToEdit]="editingMember()"
+    (closed)="closeModal()"
+    (saved)="closeModal()" />
+}

@@ -187,6 +187,14 @@ export const routes: Routes = [
           ),
         title: 'Nova partida — Ferino',
       },
+      {
+        path: 'treasury',
+        loadComponent: () =>
+          import('./features/treasury/treasury.component').then((m) => m.TreasuryComponent),
+        loadChildren: () =>
+          import('./features/treasury/treasury.routes').then((m) => m.TREASURY_ROUTES),
+        title: 'Caixa — Ferino',
+      },
     ],
   },
   // ── Fallback ──────────────────────────────────────────────────────────────

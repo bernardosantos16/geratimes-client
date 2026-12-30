@@ -1,0 +1,88 @@
+<div class="entries-page">
+  <!-- Month nav + filters -->
+  <div class="toolbar">
+    <div class="month-nav">
+      <button class="month-btn" (click)="store.prevMonth()">&#8249;</button>
+      <span class="month-label">{{ formatMonth(store.currentMonth()) }}</span>
+      <button class="month-btn" (click)="store.nextMonth()">&#8250;</button>
+      <button class="month-today" (click)="store.goToToday()">Hoje</button>
+    </div>
+
+    <div class="filters">
+      <select class="filter-select" [value]="filterType()" (change)="filterType.set($any($event.target).value)">
+        <option value="all">Todos</option>
+        <option value="in">Entradas</option>
+        <option value="out">Saídas</option>
+      </select>
+      <select class="filter-select" [value]="filterCategoryId()" (change)="filterCategoryId.set($any($event.target).value)">
+        <option value="all">Todas categorias</option>
+        @for (cat of store.data().categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn-new" (click)="openNew()">+ Novo lançamento</button>
+  </div>
+
+  <!-- Entries table -->
+  @if (filteredEntries().length === 0) {
+    <div class="empty-state">
+      <p>Nenhum lançamento encontrado.</p>
+      <button class="btn-new" (click)="openNew()">+ Adicionar primeiro lançamento</button>
+    </div>
+  } @else {
+    <div class="entries-card">
+      <table class="entries-table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th class="col-amount">Valor</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of filteredEntries(); track entry.id) {
+            <tr class="entry-row" [class.row-out]="entry.type === 'out'">
+              <td class="col-date">{{ entry.date.slice(8) }}/{{ entry.date.slice(5,7) }}</td>
+              <td class="col-desc">
+                {{ entry.description }}
+                @if (entry.installmentTotal) {
+                  <span class="installment-badge">{{ entry.installmentIndex }}/{{ entry.installmentTotal }}</span>
+                }
+              </td>
+              <td class="col-cat">{{ getCategoryName(entry.categoryId) }}</td>
+              <td class="col-amount" [class.amount-out]="entry.type === 'out'" [class.amount-in]="entry.type === 'in'">
+                {{ entry.type === 'out' ? '-' : '+' }}{{ formatCurrency(entry.amount) }}
+              </td>
+              <td class="col-actions">
+                <button class="action-btn" (click)="openEdit(entry)" title="Editar">&#9998;</button>
+                <button class="action-btn action-delete" (click)="deleteEntry(entry)" title="Excluir">&#128465;</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer totals -->
+    <div class="totals-bar">
+      <span class="total-item"><span class="total-label">Entradas:</span> <span class="total-in">{{ formatCurrency(totals().inflow) }}</span></span>
+      <span class="total-item"><span class="total-label">Saídas:</span> <span class="total-out">{{ formatCurrency(totals().outflow) }}</span></span>
+      <span class="total-item"><span class="total-label">Saldo:</span>
+        <span [class.total-in]="totals().balance >= 0" [class.total-out]="totals().balance < 0">
+          {{ formatCurrency(totals().balance) }}
+        </span>
+      </span>
+    </div>
+  }
+</div>
+
+@if (showModal()) {
+  <app-entry-form-modal
+    [entryToEdit]="editingEntry()"
+    (closed)="closeModal()"
+    (saved)="closeModal()" />
+}

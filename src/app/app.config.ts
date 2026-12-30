@@ -7,6 +7,8 @@ import {authInterceptor} from '@core/interceptors/auth.interceptor';
 import {IconRegistryService} from "@core/services/icon-registry.service";
 import {DeviceService} from "@core/services/device.service";
 import { MATERIAL_ICONS } from "@core/data/icon.data";
+import { TreasuryRepository } from '@core/services/treasury.repository';
+import { TreasuryLocalRepository } from '@core/services/treasury-local.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -28,5 +30,6 @@ export const appConfig: ApplicationConfig = {
         headerName: 'X-XSRF-TOKEN',
       })
     ),
+    { provide: TreasuryRepository, useClass: TreasuryLocalRepository },
   ],
 };

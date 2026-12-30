@@ -1,0 +1,19 @@
+<div class="treasury-shell">
+  <header class="treasury-header">
+    <h1 class="treasury-title">Caixa</h1>
+    <nav class="treasury-tabs">
+      @for (tab of tabs; track tab.route) {
+        <a
+          class="tab-link"
+          [routerLink]="tab.route"
+          routerLinkActive="active">
+          {{ tab.label }}
+        </a>
+      }
+    </nav>
+  </header>
+
+  <div class="treasury-content">
+    <router-outlet />
+  </div>
+</div>

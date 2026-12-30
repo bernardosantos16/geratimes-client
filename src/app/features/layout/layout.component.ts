@@ -37,6 +37,7 @@ export class LayoutComponent {
     readonly navItems: NavItem[] = [
         {label: 'Dashboard', icon: 'dashboard', route: '/dashboard', exact: true},
         {label: 'Clubes', icon: 'stadium', route: '/clubs'},
+        {label: 'Caixa', icon: 'payments', route: '/treasury'},
         {label: 'Notificações', icon: 'notifications', route: '/notifications'},
     ];
 

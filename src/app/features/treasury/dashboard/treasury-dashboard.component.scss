@@ -1,0 +1,288 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-lg;
+}
+
+// ── Month Navigator ──────────────────────────────────────────────────────────
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+}
+
+.month-btn {
+  @include m.btn-base;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.7rem;
+  font-size: v.$font-size-lg;
+  line-height: 1;
+
+  &:hover { border-color: var(--accent); color: var(--accent); }
+}
+
+.month-label {
+  font-family: v.$font-display;
+  font-size: v.$font-size-xl;
+  color: var(--text);
+  min-width: 110px;
+  text-align: center;
+  letter-spacing: v.$letter-spacing-wide;
+}
+
+.month-today {
+  @include m.btn-base;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-glow);
+  font-size: v.$font-size-xs;
+  padding: 0.3rem 0.8rem;
+
+  &:hover { background: var(--accent); color: var(--accent-text); }
+}
+
+// ── KPI Grid ─────────────────────────────────────────────────────────────────
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: v.$spacing-md;
+
+  @include m.mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kpi-card {
+  @include m.card;
+  padding: v.$spacing-md v.$spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-label {
+  font-size: v.$font-size-xs;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: v.$letter-spacing-wider;
+}
+
+.kpi-value {
+  font-family: v.$font-display;
+  font-size: v.$font-size-2xl;
+  color: var(--text);
+  letter-spacing: v.$letter-spacing-tight;
+
+  &.negative { color: var(--red); }
+}
+
+.kpi-in .kpi-value { color: var(--accent); }
+.kpi-out .kpi-value { color: var(--red); }
+
+// ── Dashboard Grid ────────────────────────────────────────────────────────────
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: v.$spacing-md;
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include m.card;
+  padding: v.$spacing-lg;
+}
+
+.section-categories {
+  grid-column: 1 / -1;
+}
+
+.section-header {
+  @include m.flex-between;
+  margin-bottom: v.$spacing-md;
+}
+
+.section-title {
+  font-family: v.$font-display;
+  font-size: v.$font-size-lg;
+  color: var(--text);
+  letter-spacing: v.$letter-spacing-wide;
+  margin: 0;
+}
+
+.link-action {
+  font-size: v.$font-size-xs;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: v.$font-weight-medium;
+
+  &:hover { text-decoration: underline; }
+}
+
+.empty-msg {
+  color: var(--text3);
+  font-size: v.$font-size-sm;
+  text-align: center;
+  padding: v.$spacing-lg 0;
+}
+
+// ── Entries List ──────────────────────────────────────────────────────────────
+.entries-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.entry-item {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: v.$spacing-sm;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child { border-bottom: none; }
+}
+
+.entry-date {
+  font-size: v.$font-size-xs;
+  color: var(--text3);
+  font-family: monospace;
+}
+
+.entry-desc {
+  font-size: v.$font-size-sm;
+  color: var(--text);
+  @include m.truncate;
+}
+
+.entry-amount {
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-bold;
+  color: var(--accent);
+  white-space: nowrap;
+
+  &.amount-out { color: var(--red); }
+}
+
+// ── Members ───────────────────────────────────────────────────────────────────
+.members-progress {
+  margin-bottom: v.$spacing-md;
+}
+
+.progress-info {
+  @include m.flex-between;
+  font-size: v.$font-size-xs;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+
+.progress-pct {
+  font-weight: v.$font-weight-bold;
+  color: var(--accent);
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: v.$radius-full;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: v.$radius-full;
+  transition: width 0.4s ease;
+}
+
+.members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.member-item {
+  @include m.flex-between;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child { border-bottom: none; }
+}
+
+.member-name {
+  font-size: v.$font-size-sm;
+  color: var(--text);
+}
+
+// ── Status chips ──────────────────────────────────────────────────────────────
+.chip {
+  @include m.badge;
+  &--paid     { background: var(--accent-dim); color: var(--accent); }
+  &--late     { background: var(--red-dim);    color: var(--red); }
+  &--open     { background: var(--yellow-dim); color: var(--yellow); }
+  &--future   { background: var(--surface2);   color: var(--text3); }
+  &--inactive { background: var(--surface2);   color: var(--text3); }
+}
+
+// ── Category Breakdown ────────────────────────────────────────────────────────
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-sm;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cat-info {
+  @include m.flex-between;
+}
+
+.cat-name {
+  font-size: v.$font-size-sm;
+  color: var(--text);
+}
+
+.cat-amount {
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-bold;
+  color: var(--accent);
+
+  &.amount-out { color: var(--red); }
+}
+
+.cat-bar-bg {
+  height: 4px;
+  background: var(--surface2);
+  border-radius: v.$radius-full;
+  overflow: hidden;
+}
+
+.cat-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: v.$radius-full;
+  transition: width 0.4s ease;
+
+  &.bar-out { background: var(--red); }
+}
