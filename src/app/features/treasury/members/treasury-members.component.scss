@@ -1,0 +1,173 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.members-page {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-lg;
+}
+
+// ── Toolbar ───────────────────────────────────────────────────────────────────
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-md;
+  flex-wrap: wrap;
+
+  @include m.mobile { flex-direction: column; align-items: stretch; }
+}
+
+.search-input {
+  @include m.input-base;
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-select {
+  @include m.input-base;
+  cursor: pointer;
+  min-width: 160px;
+}
+
+.btn-new {
+  @include m.btn-base;
+  background: var(--accent);
+  color: var(--accent-text);
+  white-space: nowrap;
+
+  &:hover { background: var(--accent2); }
+
+  @include m.mobile { width: 100%; }
+}
+
+// ── Members Grid ──────────────────────────────────────────────────────────────
+.members-grid {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+}
+
+.member-card {
+  @include m.card;
+  padding: v.$spacing-md v.$spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+}
+
+.member-card-header {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-md;
+}
+
+.member-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-family: v.$font-display;
+  font-size: v.$font-size-xl;
+  @include m.flex-center;
+  flex-shrink: 0;
+}
+
+.member-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.member-name {
+  font-weight: v.$font-weight-bold;
+  color: var(--text);
+  font-size: v.$font-size-base;
+}
+
+.member-meta {
+  font-size: v.$font-size-xs;
+  color: var(--text3);
+}
+
+.member-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  padding: 4px 6px;
+  border-radius: v.$radius-sm;
+  font-size: 0.9rem;
+
+  &:hover { background: var(--surface2); color: var(--text); }
+  &.action-delete:hover { color: var(--red); }
+}
+
+// ── Payment Calendar ──────────────────────────────────────────────────────────
+.payment-calendar {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.month-chip {
+  @include m.btn-base;
+  font-size: 0.65rem;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: v.$radius-sm;
+  min-width: 36px;
+  text-align: center;
+  cursor: pointer;
+  transition: all v.$transition-fast;
+  font-family: v.$font-body;
+
+  &.chip--paid {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent-glow);
+  }
+
+  &.chip--late {
+    background: var(--red-dim);
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  &.chip--open {
+    background: var(--yellow-dim);
+    color: var(--yellow);
+    border-color: transparent;
+  }
+
+  &.chip--future {
+    background: var(--surface2);
+    color: var(--text3);
+    border-color: transparent;
+  }
+
+  &.chip--inactive {
+    background: transparent;
+    color: var(--text3);
+    border-color: transparent;
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+// ── Empty ─────────────────────────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: v.$spacing-3xl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$spacing-md;
+  color: var(--text3);
+}

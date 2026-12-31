@@ -1,0 +1,183 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-lg;
+  max-width: 640px;
+}
+
+.page-title {
+  font-family: v.$font-display;
+  font-size: v.$font-size-2xl;
+  color: var(--text);
+  letter-spacing: v.$letter-spacing-wide;
+  margin: 0;
+}
+
+.settings-card {
+  @include m.card;
+  padding: v.$spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+}
+
+.card-title {
+  font-family: v.$font-display;
+  font-size: v.$font-size-lg;
+  color: var(--text);
+  letter-spacing: v.$letter-spacing-wide;
+  margin: 0;
+  padding-bottom: v.$spacing-sm;
+  border-bottom: 1px solid var(--border);
+}
+
+// Settings form
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: v.$font-size-xs;
+  font-weight: v.$font-weight-medium;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: v.$letter-spacing-wide;
+}
+
+.field-input {
+  @include m.input-base;
+}
+
+.field-hint {
+  font-size: v.$font-size-xs;
+  color: var(--text3);
+}
+
+.btn-save {
+  @include m.btn-base;
+  background: var(--accent);
+  color: var(--accent-text);
+  align-self: flex-start;
+
+  &:hover { background: var(--accent2); }
+}
+
+// Add form
+.add-form {
+  display: flex;
+  gap: v.$spacing-sm;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .field-input {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.type-select {
+  flex: 0 0 auto;
+  width: 100px;
+  cursor: pointer;
+}
+
+.btn-add {
+  @include m.btn-base;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-glow);
+  white-space: nowrap;
+
+  &:hover { background: var(--accent); color: var(--accent-text); }
+}
+
+// List
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.list-item {
+  @include m.flex-between;
+  padding: v.$spacing-sm v.$spacing-sm;
+  border-radius: v.$radius-md;
+  transition: background v.$transition-fast;
+
+  &:hover { background: var(--surface2); }
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+}
+
+.item-name {
+  font-size: v.$font-size-sm;
+  color: var(--text);
+}
+
+.item-fee {
+  font-size: v.$font-size-xs;
+  color: var(--text3);
+}
+
+.type-badge {
+  @include m.badge;
+  font-size: 0.65rem;
+
+  &.badge-in  { background: var(--accent-dim); color: var(--accent); }
+  &.badge-out { background: var(--red-dim);    color: var(--red); }
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 0.9rem;
+  padding: 4px 6px;
+  border-radius: v.$radius-sm;
+
+  &:hover { background: var(--red-dim); color: var(--red); }
+}
+
+.empty-msg {
+  color: var(--text3);
+  font-size: v.$font-size-sm;
+  text-align: center;
+  padding: v.$spacing-md 0;
+}
+
+// Backup
+.backup-actions {
+  display: flex;
+  gap: v.$spacing-sm;
+  flex-wrap: wrap;
+}
+
+.btn-backup {
+  @include m.btn-base;
+  border: 1px solid var(--border);
+  cursor: pointer;
+
+  &.export-btn { background: var(--surface2); color: var(--text); &:hover { border-color: var(--accent); color: var(--accent); } }
+  &.import-btn { background: var(--surface2); color: var(--text); &:hover { border-color: var(--accent); color: var(--accent); } }
+}
+
+.backup-hint {
+  font-size: v.$font-size-xs;
+  color: var(--text3);
+}

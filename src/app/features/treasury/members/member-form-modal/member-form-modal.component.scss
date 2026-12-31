@@ -1,0 +1,109 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: v.$z-modal-backdrop;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: v.$z-modal;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: v.$radius-2xl;
+  width: min(560px, calc(100vw - 2rem));
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  @include m.flex-between;
+  padding: v.$spacing-lg;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-family: v.$font-display;
+  font-size: v.$font-size-xl;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: v.$letter-spacing-wide;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: v.$radius-sm;
+
+  &:hover { color: var(--text); background: var(--surface2); }
+}
+
+.modal-body {
+  padding: v.$spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: v.$spacing-md;
+
+  @include m.mobile { grid-template-columns: 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: v.$font-size-xs;
+  font-weight: v.$font-weight-medium;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: v.$letter-spacing-wide;
+}
+
+.field-input {
+  @include m.input-base;
+}
+
+select.field-input { cursor: pointer; }
+
+.modal-footer {
+  @include m.flex-between;
+  padding: v.$spacing-md v.$spacing-lg;
+  border-top: 1px solid var(--border);
+  gap: v.$spacing-sm;
+}
+
+.btn-cancel {
+  @include m.btn-base;
+  background: var(--surface2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+
+  &:hover { color: var(--text); border-color: var(--border-strong); }
+}
+
+.btn-save {
+  @include m.btn-base;
+  background: var(--accent);
+  color: var(--accent-text);
+
+  &:hover { background: var(--accent2); }
+}

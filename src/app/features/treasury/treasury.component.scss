@@ -1,0 +1,71 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+.treasury-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.treasury-header {
+  @include m.flex-between;
+  gap: v.$spacing-lg;
+  margin-bottom: v.$spacing-lg;
+  flex-wrap: wrap;
+
+  @include m.mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.treasury-title {
+  font-family: v.$font-display;
+  font-size: v.$font-size-3xl;
+  color: var(--text);
+  letter-spacing: v.$letter-spacing-wide;
+  margin: 0;
+}
+
+.treasury-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-lg;
+  padding: 4px;
+
+  @include m.mobile {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+.tab-link {
+  padding: 0.4rem 1rem;
+  border-radius: v.$radius-md;
+  font-family: v.$font-body;
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-medium;
+  color: var(--text2);
+  text-decoration: none;
+  transition: all v.$transition-base;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--text);
+    background: var(--surface2);
+  }
+
+  &.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: v.$font-weight-bold;
+  }
+}
+
+.treasury-content {
+  flex: 1;
+}

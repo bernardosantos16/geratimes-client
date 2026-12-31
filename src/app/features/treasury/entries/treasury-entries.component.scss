@@ -1,0 +1,208 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.entries-page {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-lg;
+}
+
+// ── Toolbar ───────────────────────────────────────────────────────────────────
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-md;
+  flex-wrap: wrap;
+
+  @include m.mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+}
+
+.month-btn {
+  @include m.btn-base;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.7rem;
+  font-size: v.$font-size-lg;
+  line-height: 1;
+
+  &:hover { border-color: var(--accent); color: var(--accent); }
+}
+
+.month-label {
+  font-family: v.$font-display;
+  font-size: v.$font-size-xl;
+  color: var(--text);
+  min-width: 110px;
+  text-align: center;
+  letter-spacing: v.$letter-spacing-wide;
+}
+
+.month-today {
+  @include m.btn-base;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-glow);
+  font-size: v.$font-size-xs;
+  padding: 0.3rem 0.8rem;
+
+  &:hover { background: var(--accent); color: var(--accent-text); }
+}
+
+.filters {
+  display: flex;
+  gap: v.$spacing-sm;
+  flex: 1;
+
+  @include m.mobile { width: 100%; }
+}
+
+.filter-select {
+  @include m.input-base;
+  cursor: pointer;
+}
+
+.btn-new {
+  @include m.btn-base;
+  background: var(--accent);
+  color: var(--accent-text);
+  white-space: nowrap;
+
+  &:hover { background: var(--accent2); }
+
+  @include m.mobile { width: 100%; }
+}
+
+// ── Entries card ──────────────────────────────────────────────────────────────
+.entries-card {
+  @include m.card;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.entries-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+
+  th {
+    padding: v.$spacing-sm v.$spacing-md;
+    text-align: left;
+    font-size: v.$font-size-xs;
+    font-weight: v.$font-weight-medium;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: v.$letter-spacing-wider;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: v.$spacing-sm v.$spacing-md;
+    font-size: v.$font-size-sm;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  tr:last-child td { border-bottom: none; }
+}
+
+.entry-row:hover td {
+  background: var(--surface2);
+}
+
+.col-date {
+  color: var(--text3) !important;
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.col-desc {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+}
+
+.installment-badge {
+  font-size: v.$font-size-xs;
+  background: var(--blue-dim);
+  color: var(--blue);
+  padding: 2px 6px;
+  border-radius: v.$radius-full;
+}
+
+.col-cat {
+  color: var(--text2) !important;
+  white-space: nowrap;
+}
+
+.col-amount {
+  text-align: right;
+  font-weight: v.$font-weight-bold;
+  white-space: nowrap;
+
+  &.amount-in  { color: var(--accent); }
+  &.amount-out { color: var(--red); }
+}
+
+.col-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  padding: 4px 6px;
+  border-radius: v.$radius-sm;
+  font-size: 0.9rem;
+
+  &:hover { background: var(--surface2); color: var(--text); }
+
+  &.action-delete:hover { color: var(--red); }
+}
+
+// ── Totals bar ────────────────────────────────────────────────────────────────
+.totals-bar {
+  @include m.card;
+  display: flex;
+  gap: v.$spacing-lg;
+  padding: v.$spacing-md v.$spacing-lg;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.total-item {
+  display: flex;
+  gap: v.$spacing-sm;
+  align-items: center;
+  font-size: v.$font-size-sm;
+}
+
+.total-label {
+  color: var(--text3);
+}
+
+.total-in  { color: var(--accent); font-weight: v.$font-weight-bold; }
+.total-out { color: var(--red);    font-weight: v.$font-weight-bold; }
+
+// ── Empty ─────────────────────────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: v.$spacing-3xl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$spacing-md;
+  color: var(--text3);
+}

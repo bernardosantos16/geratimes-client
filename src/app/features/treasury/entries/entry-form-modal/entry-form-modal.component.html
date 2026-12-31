@@ -1,0 +1,91 @@
+<div class="modal-backdrop" (click)="close()"></div>
+
+<div class="modal">
+  <div class="modal-header">
+    <h2 class="modal-title">{{ entryToEdit() ? 'Editar lançamento' : 'Novo lançamento' }}</h2>
+    <button class="close-btn" (click)="close()">&#10005;</button>
+  </div>
+
+  <div class="modal-body">
+    <!-- Type toggle -->
+    <div class="type-toggle">
+      <button class="toggle-btn" [class.active-in]="type() === 'in'" (click)="setType('in')">Entrada</button>
+      <button class="toggle-btn" [class.active-out]="type() === 'out'" (click)="setType('out')">Saída</button>
+    </div>
+
+    <!-- Category -->
+    <div class="field">
+      <label class="field-label">Categoria</label>
+      <select class="field-input" [value]="categoryId()" (change)="categoryId.set($any($event.target).value)">
+        @for (cat of filteredCategories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+        @if (filteredCategories.length === 0) {
+          <option value="">Nenhuma categoria</option>
+        }
+      </select>
+    </div>
+
+    <!-- Amount -->
+    <div class="field">
+      <label class="field-label">Valor (R$)</label>
+      <input
+        class="field-input"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,00"
+        [value]="amountStr()"
+        (input)="amountStr.set($any($event.target).value)" />
+    </div>
+
+    <!-- Description -->
+    <div class="field">
+      <label class="field-label">Descrição</label>
+      <input
+        class="field-input"
+        type="text"
+        placeholder="Ex: Aluguel do campo"
+        [value]="description()"
+        (input)="description.set($any($event.target).value)" />
+    </div>
+
+    <!-- Date -->
+    <div class="field">
+      <label class="field-label">Data</label>
+      <input
+        class="field-input"
+        type="date"
+        [value]="date()"
+        (input)="date.set($any($event.target).value)" />
+    </div>
+
+    <!-- Repeat (only for new entries) -->
+    @if (!entryToEdit()) {
+      <div class="field">
+        <label class="field-label">Repetição</label>
+        <div class="repeat-tabs">
+          <button class="repeat-tab" [class.active]="repeatMode() === 'once'" (click)="repeatMode.set('once')">Único</button>
+          <button class="repeat-tab" [class.active]="repeatMode() === 'installments'" (click)="repeatMode.set('installments')">Parcelado</button>
+        </div>
+      </div>
+
+      @if (repeatMode() === 'installments') {
+        <div class="field">
+          <label class="field-label">Número de parcelas</label>
+          <input
+            class="field-input"
+            type="number"
+            min="2"
+            max="48"
+            [value]="installmentCount()"
+            (input)="installmentCount.set(+$any($event.target).value)" />
+        </div>
+      }
+    }
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn-cancel" (click)="close()">Cancelar</button>
+    <button class="btn-save" (click)="submit()">Salvar</button>
+  </div>
+</div>
